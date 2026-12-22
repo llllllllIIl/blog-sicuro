@@ -1,0 +1,196 @@
+/* Un quaderno a quadretti: la copertina in alto e la riga del margine, dove stanno
+   date, autori ed etichette dei moduli. Il rosso serve solo per gli errori, come la
+   penna di chi corregge. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --foglio: #ffffff;
+  --copertina: #f7fbfe;
+  --quadretti: #cfe1ef;
+  --riga-margine: #a9c6de;
+  --testo: #1d2433;
+  --nota: #51607a;
+  --penna: #1b3a8c;
+  --rosso: #b3261e;
+  --margine: 10rem;
+  --stacco: 2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--foglio);
+  color: var(--testo);
+  font: 1.125rem/1.6 "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  overflow-wrap: anywhere;  /* una parola lunghissima va a capo invece di allargare la pagina */
+}
+
+.larghezza {
+  width: 100%;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+a { color: var(--penna); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--penna); outline-offset: 3px; border-radius: 2px; }
+
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.salta { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 1rem; background: var(--foglio); }
+.salta:focus { top: 1rem; }
+
+/* Copertina */
+
+.copertina {
+  background:
+    linear-gradient(var(--quadretti) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, var(--quadretti) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--copertina);
+  border-bottom: 1px solid var(--riga-margine);
+}
+.copertina .larghezza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 40px;
+}
+.etichetta {
+  padding: 0.5rem 1.25rem;
+  background: var(--foglio);
+  border: 2px solid var(--penna);
+  border-radius: 6px;
+  font-size: 1.5rem;
+  line-height: 40px;  /* con i bordi fa 60px: tre quadretti */
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.copertina nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--foglio);
+  border-radius: 6px;
+}
+.copertina nav > * { padding: 0.25rem 0; }
+
+/* Foglio con il margine */
+
+main.larghezza {
+  flex: 1;
+  padding-block: 3rem 5rem;
+  background: linear-gradient(var(--riga-margine), var(--riga-margine)) no-repeat
+    calc(1.5rem + var(--margine)) 0 / 1px 100%;
+}
+main > *, main form > button { margin-left: calc(var(--margine) + var(--stacco)); max-width: 38rem; }
+main > form, main > .riga { margin-left: 0; max-width: none; }
+
+.riga {
+  display: grid;
+  grid-template-columns: var(--margine) minmax(0, 38rem);
+  column-gap: var(--stacco);
+}
+.riga > * { grid-column: 2; margin: 0; }
+.riga > .nota, .campo > label { grid-column: 1; grid-row: 1 / span 2; }
+
+h1, h2 { line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { margin-block: 0 2.5rem; font-size: 2.25rem; font-weight: 750; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+
+.nota { padding-top: 0.3rem; padding-right: 1rem; color: var(--nota); font-size: 1rem; line-height: 1.5; }
+.nota > * { display: block; }
+
+article.riga + article.riga { margin-top: 2.75rem; }
+article h2 a { text-decoration: none; }
+article h2 a:hover { text-decoration: underline; }
+article h2 + .nota + p { margin-top: 0.5rem; }
+.ultimo h2 { font-size: 2.5rem; font-weight: 750; }
+.ultimo .nota { padding-top: 0.85rem; }
+
+.intero .testo { font-size: 1.1875rem; line-height: 1.7; }
+.intero .testo p { margin: 0 0 1.25em; white-space: pre-line; }
+.intero h1 { margin-bottom: 1.5rem; }
+
+.altri { margin-top: 3rem; }
+.altri h2 { font-size: 1.25rem; }
+.altri ul { padding: 0; margin-top: 0.75rem; list-style: none; }
+.altri li { padding: 0.25rem 0; }
+
+.pagine { display: flex; gap: 2rem; margin-top: 3.5rem; }
+
+/* Moduli e messaggi */
+
+.campo { margin-bottom: 1rem; }
+.campo label { padding: 0.65rem 1rem 0 0; font-weight: 650; line-height: 1.3; }
+input, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--foglio);
+  color: inherit;
+  border: 1px solid #6d7f99;
+  border-radius: 4px;
+  font: inherit;
+}
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible { outline-offset: 0; }
+[aria-invalid="true"] { border: 2px solid var(--rosso); }
+
+.aiuto, .campo .errore { min-height: 1.5rem; padding-top: 0.35rem; font-size: 1rem; line-height: 1.5; }
+.aiuto { color: var(--nota); }
+.errore { color: var(--rosso); font-weight: 650; }
+
+button {
+  padding: 0.65rem 1.5rem;
+  background: var(--penna);
+  color: #ffffff;
+  border: 2px solid var(--penna);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #122a68; }
+form + p { margin-top: 2rem; }
+
+.come-link { padding: 0; background: none; border: 0; color: var(--penna); font-weight: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.come-link:hover { background: none; text-decoration-thickness: 2px; }
+
+.avviso {
+  margin-block: 0 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--copertina);
+  border: 1px solid var(--riga-margine);
+  border-radius: 4px;
+}
+
+/* Telefono: il margine non ci sta, quindi le note scendono sotto il titolo. */
+
+@media (max-width: 44rem) {
+  .copertina .larghezza { padding-block: 20px; }
+  main.larghezza { padding-block: 2rem 4rem; background: none; }
+  main > *, main form > button { margin-left: 0; }
+  .riga { grid-template-columns: minmax(0, 1fr); }
+  .riga > *, .riga > .nota, .campo > label { grid-column: 1; grid-row: auto; }
+  .nota, .ultimo .nota { padding-top: 0.4rem; }
+  .nota > * { display: inline-block; margin-right: 1rem; }
+  .intero .nota { margin-bottom: 1.5rem; }
+  .intero h1 { margin-bottom: 0; }
+  .ultimo h2 { font-size: 2rem; }
+  .campo label { padding: 0 0 0.35rem; }
+  .copertina nav { padding-inline: 0.75rem; }
+}

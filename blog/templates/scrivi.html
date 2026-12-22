@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "campi.html" import campo %}
+{% block titolo %}{{ intestazione }}{% endblock %}
+
+{% block contenuto %}
+  <h1>{{ intestazione }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {{ campo("titolo", "Titolo", errori, titolo, maxlength=120) }}
+    {{ campo("contenuto", "Testo", errori, contenuto, tipo="textarea", maxlength=20000,
+             aiuto="Lascia una riga vuota per iniziare un nuovo paragrafo.") }}
+    <button>{{ pulsante }}</button>
+  </form>
+{% endblock %}

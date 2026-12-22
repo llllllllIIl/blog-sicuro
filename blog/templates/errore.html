@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titolo %}{{ titolo }}{% endblock %}
+
+{% block contenuto %}
+  <h1>{{ titolo }}</h1>
+  <p>{{ spiegazione }}</p>
+  <p><a href="{{ url_for('articoli.home') }}">Torna agli articoli</a></p>
+{% endblock %}

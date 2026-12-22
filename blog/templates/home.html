@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titolo %}Articoli{% endblock %}
+
+{% block contenuto %}
+  <h1 class="solo-lettori">Articoli</h1>
+
+  {% for articolo in articoli %}
+    <article class="riga {{ 'ultimo' if loop.first and pagina == 1 }}">
+      <h2><a href="{{ url_for('articoli.leggi', articolo_id=articolo.id) }}">{{ articolo.titolo }}</a></h2>
+      <p class="nota">
+        <time datetime="{{ articolo.creato_il }}">{{ articolo.creato_il|data_italiana }}</time>
+        <span>{{ articolo.autore }}</span>
+      </p>
+      <p>{{ articolo.contenuto.split("\n\n")[0]|truncate(220) }}</p>
+    </article>
+  {% else %}
+    <p>Non c'è ancora nessun articolo.
+      {% if g.utente %}<a href="{{ url_for('articoli.scrivi') }}">Scrivi il primo</a>.
+      {% else %}<a href="{{ url_for('accesso.registrati') }}">Registrati</a> e scrivi il primo.{% endif %}
+    </p>
+  {% endfor %}
+
+  {% if pagina > 1 or altri %}
+    <nav class="pagine" aria-label="Pagine degli articoli">
+      {% if pagina > 1 %}<a href="{{ url_for('articoli.home', pagina=pagina - 1) }}">Più recenti</a>{% endif %}
+      {% if altri %}<a href="{{ url_for('articoli.home', pagina=pagina + 1) }}">Meno recenti</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

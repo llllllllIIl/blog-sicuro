@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titolo %}{% endblock %} | Blog Sicuro</title>
+  <link rel="icon" href="{{ url_for('static', filename='icona.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static', filename='atkinson.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stile.css') }}">
+</head>
+<body>
+  <a class="salta" href="#principale">Vai al contenuto</a>
+
+  <header class="copertina">
+    <div class="larghezza">
+      <a class="etichetta" href="{{ url_for('articoli.home') }}">Blog Sicuro</a>
+      <nav aria-label="Menu principale">
+        {% if g.utente %}
+          <a href="{{ url_for('articoli.scrivi') }}">Scrivi</a>
+          <a href="{{ url_for('articoli.miei') }}">I miei articoli</a>
+          <form method="post" action="{{ url_for('accesso.esci') }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="come-link">Esci ({{ g.utente.nome }})</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('accesso.accedi') }}">Accedi</a>
+          <a href="{{ url_for('accesso.registrati') }}">Registrati</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="principale" class="larghezza">
+    {% for messaggio in get_flashed_messages() %}
+      <p class="avviso" role="status">{{ messaggio }}</p>
+    {% endfor %}
+    {% block contenuto %}{% endblock %}
+  </main>
+</body>
+</html>

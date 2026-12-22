@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Database e chiave segreta: non devono mai finire su Git.
+instance/

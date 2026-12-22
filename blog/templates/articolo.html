@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titolo %}{{ articolo.titolo }}{% endblock %}
+
+{% block contenuto %}
+  <article class="riga intero">
+    <h1>{{ articolo.titolo }}</h1>
+    <p class="nota">
+      <time datetime="{{ articolo.creato_il }}">{{ articolo.creato_il|data_italiana }}</time>
+      <span>{{ articolo.autore }}</span>
+      {% if articolo.modificato_il %}<span>Modificato il {{ articolo.modificato_il|data_italiana }}</span>{% endif %}
+      {% if g.utente and g.utente.id == articolo.autore_id %}
+        <a href="{{ url_for('articoli.modifica', articolo_id=articolo.id) }}">Modifica</a>
+      {% endif %}
+    </p>
+    {# Il testo passa sempre dall'escape di Jinja: l'HTML scritto da un utente si legge, non si esegue. #}
+    <div class="testo">
+      {% for paragrafo in articolo.contenuto.split("\n\n") if paragrafo.strip() %}
+        <p>{{ paragrafo.strip() }}</p>
+      {% endfor %}
+    </div>
+  </article>
+
+  {% if altri %}
+    <section class="riga altri">
+      <h2>Altri articoli</h2>
+      <ul>
+        {% for altro in altri %}
+          <li><a href="{{ url_for('articoli.leggi', articolo_id=altro.id) }}">{{ altro.titolo }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

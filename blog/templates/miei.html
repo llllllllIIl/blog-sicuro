@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titolo %}I miei articoli{% endblock %}
+
+{% block contenuto %}
+  <h1>I miei articoli</h1>
+  {% for articolo in articoli %}
+    <article class="riga">
+      <h2><a href="{{ url_for('articoli.leggi', articolo_id=articolo.id) }}">{{ articolo.titolo }}</a></h2>
+      <p class="nota"><time datetime="{{ articolo.creato_il }}">{{ articolo.creato_il|data_italiana }}</time></p>
+      <p><a href="{{ url_for('articoli.modifica', articolo_id=articolo.id) }}"
+            aria-label="Modifica «{{ articolo.titolo }}»">Modifica</a></p>
+    </article>
+  {% else %}
+    <p>Non hai ancora scritto niente. <a href="{{ url_for('articoli.scrivi') }}">Scrivi il primo articolo</a>.</p>
+  {% endfor %}
+{% endblock %}
