@@ -4,6 +4,12 @@ Un piccolo blog in Python e Flask: ci si registra, si accede, si scrive e si mod
 
 È il rifacimento del mio primo blog. Quello funzionava, ma salvava le password in chiaro, e chiunque avesse letto il codice poteva entrare come amministratore. Questo fa le stesse cose e mostra che cosa è cambiato: **[PRIMA-E-DOPO.md](PRIMA-E-DOPO.md)** elenca ogni difetto, cosa poteva succedere, come è stato corretto e quale test lo dimostra.
 
+![La pagina iniziale con gli articoli di prova](docs/home.webp)
+
+Nel vecchio blog questo codice sarebbe partito nel browser di chi legge. Qui resta testo:
+
+![Un articolo che contiene uno script: si legge, ma non parte](docs/articolo.webp)
+
 ## In English
 
 Blog Sicuro ("Safe Blog") is a small blog built with Python, Flask and SQLite.
@@ -55,7 +61,7 @@ Database e chiave segreta nascono nella cartella `instance/`, che Git ignora. Pe
 .venv\Scripts\python -m pytest
 ```
 
-Sono 47 e girano in meno di un minuto. Il file `.github/workflows/test.yml` li farà girare su GitHub a ogni modifica: **non è ancora stato eseguito**. Finora sono stati provati solo su Windows 11, con Python 3.13 e 3.15.
+Sono 47 e girano in meno di un minuto. GitHub li rifà a ogni modifica su Linux, con Python 3.12 e 3.15 (`.github/workflows/test.yml`). In locale sono stati provati su Windows 11, con Python 3.13 e 3.15.
 
 ## Com'è fatto
 
